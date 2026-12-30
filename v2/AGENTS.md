@@ -36,6 +36,13 @@ amplify.jsonc                  construcción en AWS Amplify, que publica en cada
 8. **Las librerías externas** (`nucleo/librerias-externas.js`) se cargan de jsDelivr con versión fija. Si cambias una, actualiza también `src/csp.json`.
 9. **Escapa con `esc()`** todo dato de la persona usuaria antes de asignarlo a `innerHTML`.
 
+## Flujo de trabajo
+
+1. Trabaja en `develop` o en una rama que salga de ella. No se puede subir a `main` directamente.
+2. Ejecuta `npm run verificar` antes de enviar. Cada push a `develop` se publica en desarrollo.
+3. Producción se publica al fusionar una petición de cambios de `develop` a `main`. Esa fusión la decide una persona.
+4. Si cambias el uso, el despliegue o una decisión técnica, actualiza el documento correspondiente de `docs/`.
+
 ## Dónde está cada cosa
 
 | Tema | Fragmento de JS |

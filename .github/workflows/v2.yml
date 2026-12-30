@@ -3,8 +3,8 @@
 name: Asistente de Valor Social (v2)
 
 on:
+  # Sin filtro de rutas: «Verificar» es obligatoria para fusionar en main y debe ejecutarse siempre.
   pull_request:
-    paths: ['v2/**', '.github/workflows/v2.yml']
   push:
     branches: [develop, main]
     paths: ['v2/**', '.github/workflows/v2.yml']

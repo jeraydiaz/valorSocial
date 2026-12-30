@@ -16,6 +16,6 @@ async function saveFile(filename, blob, el) {
   }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-  status(el, 'Descarga iniciada: «' + filename + '». Si no aparece, abre esta página en claude.ai.', 'ok');
+  status(el, 'Descarga iniciada: «' + filename + '». Si no aparece, revisa la carpeta de descargas o los permisos del navegador.', 'ok');
 }
 
