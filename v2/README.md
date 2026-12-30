@@ -28,7 +28,12 @@ npm run construir   # genera dist/ (ENTORNO=dev por defecto; ENTORNO=prod para p
 
 Producción: https://valor-social.amplify.app · Desarrollo: https://preview-plnx--valor-social.amplify.app
 
-Despliegue: [docs/despliegue.md](docs/despliegue.md). Guía del código para personas y agentes de IA: [AGENTS.md](AGENTS.md).
+## Documentación
+
+- [docs/uso.md](docs/uso.md): cómo se usa y cómo calcula.
+- [docs/despliegue.md](docs/despliegue.md): publicación, AWS y costes.
+- [docs/decisiones.md](docs/decisiones.md): por qué está hecha así y qué queda pendiente.
+- [AGENTS.md](AGENTS.md): guía del código para personas y agentes de IA.
 
 ## Limitación conocida
 

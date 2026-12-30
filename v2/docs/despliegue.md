@@ -17,12 +17,19 @@ Las demás ramas y las peticiones de cambios no se publican. GitHub Actions ejec
 
 Para volver atrás, revierte el commit en `main` con `git revert` y envíalo.
 
-## Proteger producción
+## Protección de `main`
 
-Todo lo que llega a `main` se publica sin más aprobación. Para evitar envíos directos, en GitHub, **Settings > Rules > Rulesets**, crea una regla para `main` que exija:
+La regla «Proteger main» de GitHub impide:
 
-- una petición de cambios antes de fusionar
-- que pase la comprobación «Verificar»
+- subir cambios sin una petición de cambios
+- fusionar si no pasa la comprobación «Verificar»
+- borrar la rama o reescribir su historial
+
+No exige la aprobación de otra persona, porque GitHub no permite aprobar las peticiones propias. Si se suma alguien al proyecto, conviene exigir una.
+
+Al fusionar, usa **«Create a merge commit»** para que `develop` y `main` no se desincronicen, y no borres `develop`.
+
+La regla se consulta en **Settings > Rules > Rulesets**. Hay una copia en `.github/reglas/proteger-main.json` para volver a importarla; cambiar ese archivo no cambia la regla.
 
 ## Configuración
 
@@ -37,6 +44,15 @@ aws login --profile personal
 aws amplifygen3 app get --app valor-social --profile personal
 aws amplifygen3 deployment list --app valor-social --env production --profile personal
 ```
+
+## Problemas frecuentes
+
+| Síntoma | Qué hacer |
+| --- | --- |
+| El push no se publica | Comprueba que la rama es `develop` o `main` y mira el estado con `deployment list`. |
+| El despliegue falla | Ejecuta `npm run verificar` en `v2/`: es casi siempre una prueba que falla. |
+| `Unable to locate credentials` | La sesión de AWS ha caducado: `aws login --profile personal`. |
+| «Verificar» no aparece en la petición | Comprueba en la pestaña Actions que el flujo se ha iniciado. |
 
 ## Coste
 
