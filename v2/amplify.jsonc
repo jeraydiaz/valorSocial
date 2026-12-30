@@ -1,8 +1,11 @@
 {
-  // Nombre de la aplicación en AWS Amplify. Debe coincidir con el parámetro NombreApp de infra/github-oidc.yaml.
+  // Nombre de la aplicación en AWS Amplify.
   "name": "valor-social",
+  // Amplify construye en cada push. Si falla una prueba, no se publica.
+  // La variable ENTORNO (dev o prod) está definida en cada entorno de Amplify.
   "deploy": {
-    "build": "node scripts/construir.mjs",
+    "install": "true",
+    "build": "npm run probar && npm run construir",
     "output_directory": "dist"
   },
   // Entornos de Amplify: «preview» es nuestro desarrollo (rama develop) y «production», producción (rama main).

@@ -1,8 +1,5 @@
-# CI/CD de v2/. GitHub exige que los flujos estén en la raíz del repositorio.
-#   Petición de cambios            -> solo verifica
-#   Envío a develop                -> verifica y despliega en desarrollo (entorno «preview» de Amplify)
-#   Envío a main                   -> verifica y despliega en producción (entorno «production»)
-# El despliegue se omite hasta crear la variable de repositorio AMPLIFY_ACTIVO=true (ver v2/docs/despliegue.md).
+# Pruebas de v2/. GitHub exige que los flujos estén en la raíz del repositorio.
+# El despliegue lo hace AWS Amplify, conectado a este repositorio (ver v2/docs/despliegue.md).
 name: Asistente de Valor Social (v2)
 
 on:
@@ -38,46 +35,3 @@ jobs:
         run: npm run construir
         env:
           ENTORNO: prod
-
-  desplegar:
-    name: Desplegar en ${{ github.ref_name == 'main' && 'producción' || 'desarrollo' }}
-    needs: verificar
-    if: >-
-      vars.AMPLIFY_ACTIVO == 'true' && github.event_name != 'pull_request' &&
-      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    environment: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
-    concurrency:
-      group: amplify-${{ github.ref_name }}
-      cancel-in-progress: false
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: '24'
-      - name: Construir
-        run: npm run construir
-        env:
-          ENTORNO: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
-      - name: Instalar la última AWS CLI (incluye «amplifygen3»)
-        working-directory: ${{ runner.temp }}
-        run: |
-          curl -fsSL https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip -o awscli.zip
-          unzip -q awscli.zip
-          sudo ./aws/install --update
-          aws --version
-      - name: Obtener credenciales temporales de AWS (OIDC)
-        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
-        with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
-      - name: Desplegar
-        run: aws amplifygen3 deploy --prebuilt --env "$ENTORNO_AMPLIFY"
-        env:
-          ENTORNO_AMPLIFY: ${{ github.ref_name == 'main' && 'production' || 'preview' }}

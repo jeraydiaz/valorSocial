@@ -20,8 +20,8 @@ src/variantes/<id>/            lo propio de cada asistente
   js/                          datos y reglas propias
 scripts/                       construcción y servidor local
 pruebas/                       pruebas con node:test
-infra/github-oidc.yaml         permisos de despliegue (CloudFormation)
-../.github/workflows/v2.yml    CI/CD (GitHub exige que esté en la raíz)
+amplify.jsonc                  construcción en AWS Amplify, que publica en cada push
+../.github/workflows/v2.yml    pruebas en GitHub (GitHub exige que esté en la raíz)
 ```
 
 ## Reglas que hay que conocer
