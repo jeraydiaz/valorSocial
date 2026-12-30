@@ -4,7 +4,7 @@ Registro de por qué la v2 está hecha así. Añade una entrada cuando cambies a
 
 ## 1. Mantener intacta la lógica original (diciembre de 2026)
 
-Los dos HTML originales se dividieron con un script, sin reescribir el código. El JavaScript resultante es idéntico al original, salvo dos líneas en blanco en Economía Social. Se comparó también en Chrome: importación, análisis, Excel, Word e informe dieron el mismo resultado en 17 puntos de control por asistente.
+Los dos HTML originales se dividieron con un script, sin reescribir el código. El JavaScript resultante es idéntico al original, salvo dos líneas en blanco en Economía Social y el aviso de descarga, que se corrigió después porque remitía a claude.ai. Se comparó también en Chrome: importación, análisis, Excel, Word e informe dieron el mismo resultado en 17 puntos de control por asistente.
 
 **Consecuencia:** los errores de los originales, si los hay, también están en la v2.
 
@@ -40,5 +40,4 @@ Las funciones de Claude dependen de claude.ai. Ofrecerlas en la web exigiría un
 
 ## Pendiente
 
-- Al descargar un archivo, el mensaje sugiere «abre esta página en claude.ai». Viene del original y no tiene sentido en la web publicada (`src/comun/js/nucleo/visor-y-descargas.js`).
 - La cuenta de AWS debe pasar al plan de pago antes del 30 de junio de 2027 (ver [despliegue.md](despliegue.md)).
