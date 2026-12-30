@@ -1,0 +1,45 @@
+<section class="panel" id="p4" hidden>
+  <div class="head">
+    <div>
+      <h2>Valor Social Integrado e informe</h2>
+      <p>Aquí se unen el Valor de Mercado y el de No Mercado. Marca lo que quieres que entre en el informe: los dos valores o solo uno de ellos. Después puedes añadir logos, editar los textos y descargarlo en Word o HTML.</p>
+    </div>
+  </div>
+  <div class="card form" id="intBox">
+    <h3 style="font-size:17px;font-weight:600">Qué entra en el informe</h3>
+    <div class="modes">
+      <label class="mode pick"><span class="mt"><input type="checkbox" id="incM"> Valor de Mercado</span><span class="md" id="incMd"></span></label>
+      <label class="mode pick"><span class="mt"><input type="checkbox" id="incN"> Valor de No Mercado</span><span class="md" id="incNd"></span></label>
+    </div>
+    <div class="sumrow" id="intSum"></div>
+    <div class="two2">
+      <label class="f">Nombre de la organización<input class="inp" id="iName"></label>
+      <label class="f">Periodo analizado<input class="inp" id="iPer" placeholder="p. ej., ejercicio 2025"></label>
+      <label class="f">Ámbito territorial<input class="inp" id="iAmb"></label>
+      <label class="f">Responsable del informe<input class="inp" id="iAut"></label>
+    </div>
+    <div class="bar"><button class="btn primary" id="genRep">Generar el informe</button><button class="btn sm ghost" id="demoRep">Ver un informe de ejemplo con cifras ficticias</button></div>
+    <div class="status" id="st6" role="status"></div>
+  </div>
+  <div id="repArea" hidden>
+    <div class="reptools">
+      <div class="bar">
+        <label class="switch"><input type="checkbox" id="editTog"> Editar textos</label>
+        <button class="btn sm" id="addLogo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="m2 11 3.5-3.5L9 11m-1-1 2-2 4 4"/></svg>Subir logos</button>
+        <input type="file" id="logoIn" accept="image/png,image/jpeg,image/svg+xml,image/webp" multiple hidden>
+        <div class="logos-ed" id="logoThumbs"></div>
+      </div>
+      <div class="bar">
+        <button class="btn sm gold" id="aiText" hidden>Redactar textos con Claude</button>
+        <button class="btn sm ghost" id="resetTxt">Restablecer textos</button>
+        <button class="btn sm primary" id="dlDocx">Descargar Word</button>
+        <button class="btn sm" id="dlHtml">Descargar HTML</button>
+        <button class="btn sm ghost" id="newX">Recalcular el informe</button>
+      </div>
+    </div>
+    <div class="status" id="st5" role="status" style="margin-top:8px"></div>
+    <div class="repstage"><article class="rep" id="report"></article></div>
+  </div>
+</section>
+</main>
+

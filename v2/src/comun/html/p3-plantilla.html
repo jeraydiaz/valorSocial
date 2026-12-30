@@ -1,0 +1,48 @@
+<section class="panel" id="p3" hidden>
+  <div class="head">
+    <div>
+      <h2>Plantilla de monetización</h2>
+      <p>Descarga la propuesta como Excel. La organización rellena las celdas amarillas con sus outputs y la proxy que considere, siguiendo el Vademécum, y después la sube aquí mismo, más abajo, para calcular el Valor de No Mercado.</p>
+    </div>
+  </div>
+  <div class="note info" id="memNote3" hidden>Con memorias la plantilla es opcional: sale con las cantidades y proxies que ya tiene la propuesta, por si la organización quiere revisarlas en Excel. Si no la necesitas, valida la propuesta en el paso anterior.</div>
+  <div class="cols">
+    <div class="card form">
+      <h3 style="font-size:17px;font-weight:600">Datos de la organización</h3>
+      <label class="f">Nombre de la organización<input class="inp" id="oName" placeholder="p. ej., {{ejemplo_nombre}}"></label>
+      <div class="two">
+        <label class="f">Periodo analizado<input class="inp" id="oPer" placeholder="p. ej., {{ejemplo_periodo}}"></label>
+        <label class="f">Ámbito territorial<input class="inp" id="oAmb" placeholder="p. ej., España"></label>
+      </div>
+      <label class="f">Responsable del informe<input class="inp" id="oAut"></label>
+      <p class="small muted" style="margin:0">Los ingresos totales del periodo se piden en la plantilla: son necesarios para el ratio VSI/Ingresos.</p>
+      <button class="btn primary" id="dlXlsx"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v8m0 0-3-3m3 3 3-3M3 13h10"/></svg>Descargar plantilla Excel</button>
+      <div class="status" id="st3" role="status"></div>
+    </div>
+    <div class="card form">
+      <h3 style="font-size:17px;font-weight:600">Cómo rellenarla</h3>
+      <ol class="how">
+        <li>En <b>Organización</b>, completa los ingresos totales del periodo.</li>
+        <li>En <b>Plantilla VSI</b>, escribe la <b>cantidad</b> de cada output (columna amarilla). A su lado verás las cifras que el asistente localizó en los documentos: compruébalas antes de usarlas.</li>
+        <li>Revisa la <b>proxy aplicada</b>: viene con el centroide del Vademécum. Cámbiala si tienes un precio contractual o una tarifa local mejor, y anota la fuente.</li>
+        <li>Si la proxy queda fuera del intervalo inferior–superior, la hoja lo marca para que lo justifiques.</li>
+        <li>Deja vacía la cantidad de los outputs sin dato: el informe los listará como pendientes.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="card upl" id="uplBox">
+    <h3 style="font-size:17px;font-weight:600;margin:0 0 10px">Subir la plantilla rellena</h3>
+    <div class="drop" id="drop2" style="width:100%">
+      <div>Arrastra aquí la plantilla rellena (.xlsx) o <button class="btn sm primary" id="pickX">elige el archivo</button></div>
+      <input type="file" id="xIn" accept=".xlsx" hidden>
+    </div>
+    <div class="status" id="st4" role="status" style="margin-top:8px"></div>
+    <div class="bar"><button class="btn primary" id="toInt" hidden>Continuar al valor integrado y al informe</button></div>
+  </div>
+  <div>
+    <h3 style="font-size:17px;font-weight:600;margin-bottom:8px">Vista previa de la hoja «Plantilla VSI»</h3>
+    <div class="sheetprev" id="sheetPrev"></div>
+  </div>
+</section>
+
+<!-- PANTALLA 3: VALOR INTEGRADO E INFORME -->

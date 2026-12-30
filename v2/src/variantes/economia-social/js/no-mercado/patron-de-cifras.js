@@ -1,0 +1,1 @@
+const hasFig = s => /\d[\d.,]*\s*(%|€|euros|millones|horas|personas|puestos|inserciones|horas|menús|toneladas|kilos|kg|sesiones|días|plazas|t|tco2|m3|m³|proyectos|contratos|participantes|familias|usuarios|usuarias)?/i.test(s) && /\d{2,}|\d+[.,]\d/.test(s);

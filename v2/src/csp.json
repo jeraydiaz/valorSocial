@@ -1,0 +1,17 @@
+{
+  "default-src": ["'self'"],
+  "script-src": [
+    "'self'",
+    "https://cdn.jsdelivr.net/npm/exceljs@4.4.0/",
+    "https://cdn.jsdelivr.net/npm/docx@8.5.0/",
+    "https://cdn.jsdelivr.net/npm/mammoth@1.8.0/",
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/"
+  ],
+  "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+  "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
+  "img-src": ["'self'", "data:", "blob:"],
+  "connect-src": ["'self'", "data:", "blob:"],
+  "object-src": ["'none'"],
+  "base-uri": ["'none'"],
+  "form-action": ["'none'"]
+}

@@ -1,0 +1,51 @@
+{
+  "html": [
+    "cabecera",
+    "p0-valor-de-mercado",
+    "p1-documentos",
+    "p2-propuesta",
+    "p3-plantilla",
+    "p4-informe"
+  ],
+  "js": [
+    "datos/vademecum",
+    "datos/aspectos-no-monetizables",
+    "datos/criterios",
+    "datos/grupos-de-interes",
+    "datos/ods",
+    "datos/vademecum-ampliacion",
+    "nucleo/utilidades",
+    "nucleo/librerias-externas",
+    "nucleo/visor-y-descargas",
+    "nucleo/estado",
+    "datos/documentos-de-ejemplo",
+    "nucleo/documentos",
+    "nucleo/navegacion",
+    "no-mercado/paso1-documentos",
+    "no-mercado/paso1-lectura-de-archivos",
+    "no-mercado/analisis-palabras-clave-base",
+    "no-mercado/patron-de-cifras",
+    "no-mercado/analisis-palabras-clave",
+    "no-mercado/analisis-con-claude",
+    "no-mercado/paso2-propuesta",
+    "no-mercado/paso3-plantilla-excel",
+    "no-mercado/paso4-lectura-excel",
+    "informe/informe-de-ejemplo",
+    "informe/informe",
+    "informe/edicion-y-logos",
+    "informe/redaccion-con-claude",
+    "informe/exportar-html",
+    "informe/exportar-word",
+    "mercado/matriz-mefv",
+    "mercado/partidas-de-la-cuenta",
+    "mercado/partidas-extra",
+    "mercado/calculo",
+    "mercado/pantalla",
+    "mercado/importar-cuenta",
+    "integrado/valor-integrado",
+    "nucleo/arranque"
+  ],
+  "opcionales": [
+    "datos/vademecum-ampliacion"
+  ]
+}

@@ -1,0 +1,45 @@
+<section class="panel" id="p1" hidden>
+  <div class="head">
+    <div>
+      <h2>¿De qué documentos partes?</h2>
+      <p>Elige una de las dos vías. Cada una tiene su propia lista de documentos y su propio recorrido.</p>
+    </div>
+  </div>
+  <div class="modes" role="group" aria-label="Tipo de documentos">
+    <button class="mode" id="tabEnt" aria-pressed="true"><span class="mt">Entrevistas <span class="mc mono" id="cntEnt">0</span></span><span class="md">La voz de los grupos de interés. El asistente propone variables, outputs y proxies; las cantidades se rellenan después en la plantilla Excel.</span><span class="mf mono">Entrevistas → Propuesta → Excel → Informe</span></button>
+    <button class="mode" id="tabMem" aria-pressed="false"><span class="mt">Memorias <span class="mc mono" id="cntMem">0</span></span><span class="md">La memoria anual o de actividades. El asistente extrae variables, outputs y las cantidades que da la propia memoria; al validar la propuesta se genera el informe.</span><span class="mf mono">Memoria → Propuesta con cantidades → Informe (plantilla opcional)</span></button>
+  </div>
+  <div class="split">
+    <div style="display:grid;gap:14px;min-width:0">
+      <div class="drop big" id="drop">
+        <svg viewBox="0 0 40 48" width="40" height="48" aria-hidden="true"><path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26 2v10h10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 22l3 12 3-9 3 9 3-12" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        <div class="dt" id="dropT">Arrastra aquí las entrevistas en Word (.docx)</div>
+        <div class="small muted" id="dropS">Puedes subir varias a la vez. También se aceptan PDF con texto y archivos .txt.</div>
+        <button class="btn primary" id="pickFiles">Elegir documentos</button>
+        <input type="file" id="fileIn" multiple accept=".docx,.doc,.pdf,.txt,.md,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+      </div>
+      <div class="status" id="st1" role="status"></div>
+      <div id="demoNote" class="note" hidden>Estos son <b>documentos de ejemplo</b> para ver cómo funciona el asistente. Al subir los tuyos se sustituyen.</div>
+      <p id="docEmpty" class="muted" hidden style="margin:0">Todavía no hay documentos.</p>
+      <div class="doclist" id="docList"></div>
+      <div class="bar"><button class="btn ghost sm" id="clearDocs">Quitar todos</button><button class="btn ghost sm" id="demoDocs">Cargar ejemplo</button></div>
+      <details class="card paste">
+        <summary>Pegar un texto en lugar de subir un archivo</summary>
+        <div style="display:grid;gap:10px;margin-top:12px">
+          <div class="two2"><label class="f">Nombre del documento<input class="inp" id="pName" placeholder="p. ej., Entrevista a la asociación de vecinos"></label><label class="f" id="pGroupWrap">Grupo de interés que habla<select class="inp" id="pGroup"></select></label></div>
+          <textarea class="inp" id="pText" placeholder="Pega aquí el texto…"></textarea>
+          <div><button class="btn sm" id="pAdd">Añadir como documento</button></div>
+        </div>
+      </details>
+    </div>
+    <aside class="card side">
+      <h3>Resumen</h3>
+      <div id="ivSummary"></div>
+      <button class="btn primary" id="runKw"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span id="runKwT">Extraer variables de valor</span></button>
+      <button class="btn gold" id="runAi" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 1.5l1.6 4.2 4.4.3-3.4 2.8 1.1 4.3L8 10.7 4.3 13.1l1.1-4.3L2 6l4.4-.3z"/></svg>Extraer con Claude</button>
+      <p class="small muted" id="aiHint" style="margin:0">El análisis busca en los documentos las expresiones asociadas a cada variable del Vademécum y las frases con cifras. Todo el texto se procesa en tu navegador.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- PASO 2 -->

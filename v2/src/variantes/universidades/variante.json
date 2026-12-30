@@ -1,0 +1,31 @@
+{
+  "id": "universidades",
+  "titulo": "Asistente de Valor Social · Universidades",
+  "descripcion": "Calcula el Valor Social Integrado de una universidad con el Vademécum para centros universitarios.",
+  "textos": {
+    "titulo_h1": "Universidades",
+    "descripcion_origen": "universidad",
+    "descripcion_vademecum": "Vademécum para centros universitarios",
+    "cuentas_admitidas": "la cuenta del resultado económico patrimonial de las universidades públicas, el modelo normal",
+    "paginas_leidas": " o del resultado económico patrimonial",
+    "ejemplo_periodo": "curso 2024-2025",
+    "ejemplo_nombre": "Universidad Nacional de Educación a Distancia",
+    "prefijo_almacen": "vsiu",
+    "ia_cifras_ejemplo": "estudiantes, horas, créditos",
+    "ia_codigo_ejemplo": "T01",
+    "ia_grupo_ejemplo": "Estudiantado",
+    "ia_cifra_ejemplo": "152.300",
+    "ia_unidad_ejemplo": "estudiantes",
+    "ia_cantidad_ejemplo": "4120000",
+    "vademecum_nombre": "para centros universitarios (octubre de 2026)",
+    "ejemplo_desglose": "campus",
+    "cabecera_proxy": "Proxy y fuentes",
+    "metodo_vademecum": "para centros universitarios (octubre de 2026), que ofrece para cada variable un intervalo inferior–centroide–superior",
+    "metodo_ayudas": "al estudiantado y a otras entidades en forma de becas, ayudas y transferencias",
+    "limitacion_filas": "excluidas por doble conteo",
+    "limitacion_subvenciones": "transferencias y subvenciones (corrientes",
+    "vademecum_portada": "oct. 2026",
+    "vademecum_word": "variables (oct. 2026)",
+    "etiqueta_subvenciones": "Transferencias y subvenciones"
+  }
+}

@@ -1,0 +1,57 @@
+<section class="panel" id="p0" hidden>
+  <div class="head">
+    <div>
+      <h2>Valor Social de Mercado</h2>
+      <p>Introduce la cuenta de pérdidas y ganancias del periodo. El asistente calcula el valor que la actividad económica distribuye a cada grupo de interés: de forma directa (personal, administraciones, financiadores y la propia organización) y, con los ratios de reparto, el que moviliza a través de las compras a proveedores.</p>
+    </div>
+    <div class="bar"><button class="btn" id="mkSkip">Calcular solo el Valor de No Mercado</button><button class="btn primary" id="mkNext">Continuar al Valor de No Mercado</button></div>
+  </div>
+  <div class="split">
+    <div style="display:grid;gap:14px;min-width:0">
+      <div class="card form">
+        <h3 style="font-size:17px;font-weight:600">Cuenta de pérdidas y ganancias</h3>
+        <div class="bar">
+          <button class="btn sm primary" id="plPick">Importar un archivo (Excel, CSV, PDF o Word)</button>
+          <input type="file" id="plIn" accept=".xlsx,.csv,.txt,.pdf,.docx" hidden>
+          <button class="btn sm ghost" id="plClear">Vaciar la cuenta</button>
+        </div>
+        <details>
+          <summary class="small" style="cursor:pointer;color:var(--blue)">Pegar la cuenta como texto</summary>
+          <div style="display:grid;gap:8px;margin-top:10px">
+            <textarea class="inp" id="plText" style="min-height:130px" placeholder="Pega aquí las líneas de la cuenta, una partida por línea, con su importe…"></textarea>
+            <div><button class="btn sm" id="plParse">Leer el texto pegado</button></div>
+          </div>
+        </details>
+        <div class="status" id="stM" role="status"></div>
+        <p class="small muted" style="margin:0">Importes en euros. Escribe los gastos en positivo; solo el resultado lleva signo (negativo si es pérdida). Admite {{cuentas_admitidas}}, abreviado y PYMES, el de entidades sin fines lucrativos y cuentas consolidadas. Al importar se toma la columna del ejercicio actual, sin las notas ni los números de casilla, y si el documento trae más estados (balance, memoria, modelo 200) solo se leen las páginas de la cuenta de pérdidas y ganancias{{paginas_leidas}}: revisa siempre lo leído.</p>
+        <div class="pl" id="plForm"></div>
+      </div>
+      <div class="card form">
+        <h3 style="font-size:17px;font-weight:600">Datos complementarios</h3>
+        <p class="small muted" style="margin:0">No figuran en la cuenta de pérdidas y ganancias. Son opcionales: sirven para separar lo que recibe el personal de lo que recibe la Administración. Si los dejas vacíos, los sueldos y salarios se asignan íntegros al personal.</p>
+        <div class="pl" id="mxForm"></div>
+      </div>
+      <div class="card form">
+        <h3 style="font-size:17px;font-weight:600">Ratios de reparto a los proveedores</h3>
+        <p class="small muted" style="margin:0">Elige el sector o sectores de tus proveedores y qué parte de las compras corresponde a cada uno. Los ratios de reparto se rellenan solos con la matriz sectorial MEFV-P España 1.0: qué parte de cada euro comprado (sin IVA) acaba en salarios, Seguridad Social, impuestos, intereses o resultado de los proveedores, más el IVA estimado.</p>
+        <div class="two2">
+          <label class="f">Base de compras a proveedores (€)<input class="inp" id="mkBase" inputmode="decimal"></label>
+          <label class="f">Inversiones del ejercicio a proveedores (€)<input class="inp" id="mkInv" inputmode="decimal" placeholder="Opcional"></label>
+        </div>
+        <p class="small muted" id="mkBaseAuto" style="margin:0"></p>
+        <div class="rtwrap"><table class="rt"><thead><tr><th>Sector de los proveedores (CNAE-2009 orientativo)</th><th class="n">% de las compras</th><th></th></tr></thead><tbody id="secBody"></tbody></table></div>
+        <div class="bar"><button class="btn sm" id="secAdd">Añadir otro sector</button><span class="small" id="secTot"></span></div>
+        <div class="rtwrap"><table class="rt"><thead><tr><th>Concepto</th><th class="n">% sobre las compras</th><th>Grupo de interés receptor</th><th class="n">Valor</th></tr></thead><tbody id="rtBody"></tbody></table></div>
+        <p class="small muted" style="margin:0">Matriz MEFV-P España 1.0: estándar operativo provisional, no estadística nacional ni coeficientes validados; año y muestra no documentados. El sector financiero y de seguros (CNAE 64–66) no tiene coeficientes. El IVA estimado es el 21 % del valor añadido, un supuesto de referencia; la conciliación es la diferencia entre el valor añadido y la suma de componentes, y se mantiene explícita.</p></div>
+      </div>
+    </div>
+    <aside class="card side">
+      <h3>Valor de Mercado</h3>
+      <div id="mkSum"></div>
+      <button class="btn primary" id="mkNext2">Continuar al Valor de No Mercado</button>
+      <button class="btn" id="mkOnly">Ir al informe solo con el Valor de Mercado</button>
+    </aside>
+  </div>
+</section>
+
+<!-- PANTALLA 2: VALOR DE NO MERCADO · PASO a -->

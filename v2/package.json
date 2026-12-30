@@ -1,0 +1,14 @@
+{
+  "name": "valor-social",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Asistente de Valor Social: cálculo del Valor Social Integrado para universidades y entidades de economía social.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "construir": "node scripts/construir.mjs",
+    "servir": "node scripts/servir.mjs",
+    "probar": "node --test \"pruebas/*.test.mjs\"",
+    "verificar": "npm run probar && npm run construir"
+  }
+}

@@ -1,0 +1,40 @@
+<section class="panel" id="p2" hidden>
+  <div class="head">
+    <div>
+      <h2 id="p2h">Propuesta de variables de valor</h2>
+      <p id="p2p">Variables de valor extraídas de las entrevistas.</p>
+    </div>
+    <div class="bar"><button class="btn primary" id="to3">Continuar a la plantilla</button></div>
+  </div>
+  <div class="status" id="st2" role="status"></div>
+  <div class="card form" id="memOrg" hidden>
+    <h3 style="font-size:17px;font-weight:600">Datos para el informe</h3>
+    <div class="two2">
+      <label class="f">Nombre de la organización<input class="inp" id="mName"></label>
+      <label class="f">Periodo de la memoria<input class="inp" id="mPer" placeholder="p. ej., {{ejemplo_periodo}}"></label>
+      <label class="f">Ámbito territorial<input class="inp" id="mAmb"></label>
+      <label class="f">Responsable del informe<input class="inp" id="mAut"></label>
+      <label class="f">Ingresos totales del periodo (€)<input class="inp" id="mIng" inputmode="decimal" placeholder="Opcional"></label>
+    </div>
+    <p class="small muted" style="margin:0">Los ingresos totales sirven para el ratio VSI/Ingresos. Si los dejas vacíos, el informe omite ese ratio.</p>
+  </div>
+  <div class="sumrow" id="propSum"></div>
+  <div class="filters" id="filters"></div>
+  <div class="vlist" id="vList"></div>
+  <div class="card resto" id="restoBox" hidden></div>
+  <div class="card" style="padding:14px 16px;display:grid;gap:10px">
+    <h3 style="font-size:17px;font-weight:600">Añadir una variable</h3>
+    <div class="addrow"><select class="inp" id="addSel"></select><button class="btn" id="addVar">Añadir del Vademécum</button></div>
+    <details><summary class="small" style="cursor:pointer;color:var(--blue)">Añadir una variable propia (fuera del Vademécum)</summary>
+      <div style="display:grid;gap:8px;margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+        <label class="f">Variable de valor<input class="inp" id="cvName"></label>
+        <label class="f">Grupo de interés<select class="inp" id="cvSt"></select></label>
+        <label class="f">Output<input class="inp" id="cvOut"></label>
+        <label class="f">Unidad<input class="inp" id="cvUnit"></label>
+      </div>
+      <div style="margin-top:8px"><button class="btn sm" id="cvAdd">Añadir variable propia</button> <span class="small muted">Su proxy deberá justificarse en la plantilla.</span></div>
+    </details>
+  </div>
+</section>
+
+<!-- PASO 3 -->

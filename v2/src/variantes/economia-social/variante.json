@@ -1,0 +1,31 @@
+{
+  "id": "economia-social",
+  "titulo": "Asistente de Valor Social · Economía Social",
+  "descripcion": "Calcula el Valor Social Integrado de una entidad de inclusión con el Vademécum de Economía Social.",
+  "textos": {
+    "titulo_h1": "Entidades de inclusión",
+    "descripcion_origen": "entidad",
+    "descripcion_vademecum": "Vademécum de Economía Social (entidades de inclusión)",
+    "cuentas_admitidas": "el modelo normal",
+    "paginas_leidas": "",
+    "ejemplo_periodo": "ejercicio 2025",
+    "ejemplo_nombre": "Fundación Trampolín Solidario",
+    "prefijo_almacen": "vsies",
+    "ia_cifras_ejemplo": "puestos, horas, plazas, días, toneladas, kilos",
+    "ia_codigo_ejemplo": "VI02",
+    "ia_grupo_ejemplo": "Personas en inserción y con discapacidad",
+    "ia_cifra_ejemplo": "3.400",
+    "ia_unidad_ejemplo": "horas",
+    "ia_cantidad_ejemplo": "3400",
+    "vademecum_nombre": "de Economía Social para entidades de inclusión (noviembre de 2026)",
+    "ejemplo_desglose": "centro de trabajo",
+    "cabecera_proxy": "Método, tipo de referencia y nota de la ficha",
+    "metodo_vademecum": "de Economía Social para entidades de inclusión (fichas de noviembre de 2026), que ofrece para cada variable un intervalo inferior–centroide–superior, escenarios o una referencia provisional",
+    "metodo_ayudas": "a las personas beneficiarias de ayudas monetarias (en entidades sin fines lucrativos)",
+    "limitacion_filas": "de tipo VSM excluidas",
+    "limitacion_subvenciones": "subvenciones (de explotación",
+    "vademecum_portada": "Economía Social nov. 2026",
+    "vademecum_word": "Economía Social (nov. 2026)",
+    "etiqueta_subvenciones": "Subvenciones"
+  }
+}

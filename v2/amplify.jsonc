@@ -1,0 +1,13 @@
+{
+  // Nombre de la aplicación en AWS Amplify. Debe coincidir con el parámetro NombreApp de infra/github-oidc.yaml.
+  "name": "valor-social",
+  "deploy": {
+    "build": "node scripts/construir.mjs",
+    "output_directory": "dist"
+  },
+  // Entornos de Amplify: «preview» es nuestro desarrollo (rama develop) y «production», producción (rama main).
+  "env": {
+    "preview": {},
+    "production": {}
+  }
+}

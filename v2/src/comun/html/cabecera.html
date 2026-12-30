@@ -1,0 +1,33 @@
+
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="eyebrow">Contabilidad social · Valor Social Integrado</div>
+      <h1>Asistente de Valor Social · {{titulo_h1}}</h1>
+      <p>Del Valor de Mercado de la cuenta de pérdidas y ganancias y del Valor de No Mercado de los documentos de la {{descripcion_origen}} al Valor Social Integrado, con las variables, outputs y proxies del {{descripcion_vademecum}}.</p>
+    </div>
+    <div class="hright">
+      <div class="ledger">Cálculo del Valor Social</div>
+      <div class="reset" role="group" aria-label="Empezar de nuevo">
+        <button class="hbtn" id="resetAll"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4"/><path d="M2.5 2.5v3h3"/></svg>Empezar de nuevo</button>
+        <span class="ask" id="resetAsk" hidden>Se borrarán documentos, propuesta, datos, logos e informe. <button class="hbtn danger" id="resetYes">Sí, borrar todo</button><button class="hbtn" id="resetNo">Cancelar</button></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="screens" aria-label="Pantallas">
+  <button class="scr" data-scr="m"><span class="n">1</span><span><span class="t">Valor de Mercado</span><span class="d" id="scrMd">Cuenta de pérdidas y ganancias</span></span></button>
+  <button class="scr" data-scr="n"><span class="n">2</span><span><span class="t">Valor de No Mercado</span><span class="d" id="scrNd">Entrevistas o memorias</span></span></button>
+  <button class="scr" data-scr="i"><span class="n">3</span><span><span class="t">Valor integrado e informe</span><span class="d" id="scrId">Unificar y generar el informe</span></span></button>
+</nav>
+<nav class="steps" id="subSteps" aria-label="Pasos del Valor de No Mercado" hidden>
+  <button class="step" data-step="1"><span class="n">a</span><span><span class="t">Entrevistas o memorias</span><span class="d">Documentos de la organización</span></span></button>
+  <button class="step" data-step="2"><span class="n">b</span><span><span class="t">Propuesta</span><span class="d">Variables, outputs y proxies</span></span></button>
+  <button class="step" data-step="3"><span class="n">c</span><span><span class="t">Plantilla Excel</span><span class="d">Descargar, rellenar y subir</span></span></button>
+</nav>
+
+<main class="wrap">
+
+<!-- PANTALLA 1: VALOR DE MERCADO -->
